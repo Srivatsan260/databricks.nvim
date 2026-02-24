@@ -4,6 +4,8 @@ local api = require("databricks.api")
 local ui = require("databricks.ui")
 local notebook = require("databricks.notebook")
 local molten = require("databricks.molten")
+local diagnostics = require("databricks.diagnostics")
+local indicator = require("databricks.indicator")
 
 local M = {}
 local commands_registered = false
@@ -145,6 +147,7 @@ function M.attach(cluster_id)
           return
         end
 
+        indicator.refresh(bufnr)
         ui.notify("Attached cluster " .. cluster_name .. " to buffer " .. bufnr)
       end)
     end)
@@ -180,6 +183,7 @@ function M.detach()
 
   if #ids == 0 then
     clear_buffer_context(bufnr)
+    indicator.refresh(bufnr)
     ui.notify("Detached Databricks context")
     return
   end
@@ -190,6 +194,7 @@ function M.detach()
       pending = pending - 1
       if pending == 0 then
         clear_buffer_context(bufnr)
+        indicator.refresh(bufnr)
         ui.notify("Detached Databricks context")
       end
     end)
@@ -364,6 +369,7 @@ function M.run_code(code, exec_ctx)
       ui.notify("No execution context. Re-attach the cluster.", vim.log.levels.ERROR)
       return
     end
+    indicator.refresh(bufnr)
     run_with_state(ensured_state, context_id)
   end)
 end
@@ -480,6 +486,8 @@ end
 function M.setup(user_opts)
   state.opts = config.build(user_opts or {})
   register_commands()
+  diagnostics.setup(state.opts)
+  indicator.setup()
 end
 
 return M

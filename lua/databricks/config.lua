@@ -18,6 +18,14 @@ local defaults = {
     use_virtual_text = true,
     define_cells = true,
   },
+  diagnostics = {
+    suppress_magic_lines = true,
+  },
+  indicator = {
+    enabled = true,
+    position = "winbar",
+    show_language = true,
+  },
 }
 
 local function deep_merge(a, b)

@@ -31,6 +31,14 @@ Using `lazy.nvim`:
       use_virtual_text = true,
       define_cells = true,
     },
+    diagnostics = {
+      suppress_magic_lines = true,
+    },
+    indicator = {
+      enabled = true,
+      position = "winbar",
+      show_language = true,
+    },
   },
 }
 ```
@@ -68,6 +76,16 @@ Execution routes by the first non-empty line magic:
 The magic line is stripped before execution, and the plugin maintains per-buffer contexts per language.
 
 `%sh` is not supported in this API mode. Use Python subprocess as a fallback when needed.
+
+When `diagnostics.suppress_magic_lines = true`, buffer diagnostics on lines starting with `%sql`, `%python`, `%scala`, `%r` (and `%%...`) are hidden so Python LSP/parsers do not flag those magic lines.
+
+## Attached compute indicator
+
+The plugin can show the attached Databricks compute in the top-right winbar area.
+
+- `indicator.enabled` turns it on/off.
+- `indicator.position = "winbar"` shows `DB: <cluster> [<language>]` at the right side.
+- `indicator.show_language` toggles the language suffix.
 
 ## Molten integration notes
 
